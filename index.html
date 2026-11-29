@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>專案測試頁 — 專注計時與快速便條</title>
+  <meta name="description" content="雲端專案測試用網頁，提供專注計時器、快速任務便條與互動狀態檢查。" />
+  <style>
+    :root {
+      --bg: #f7f6f3;
+      --surface: #ffffff;
+      --surface-subtle: #f1efe9;
+      --border: #e3e0d8;
+      --text: #1c1b18;
+      --muted: #67645c;
+      --accent: #1d5b4c;
+      --accent-hover: #16483c;
+      --accent-fg: #ffffff;
+      --danger: #b43c32;
+      --radius: 12px;
+      --shadow: 0 1px 2px rgba(28, 27, 24, 0.04), 0 8px 24px rgba(28, 27, 24, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141413;
+        --surface: #1c1c1a;
+        --surface-subtle: #242421;
+        --border: #2e2e2a;
+        --text: #f2f1ed;
+        --muted: #9e9b92;
+        --accent: #3d9981;
+        --accent-hover: #4db096;
+        --accent-fg: #0d1714;
+        --danger: #e06c62;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      margin: 0 0 6px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .timer-card {
+      grid-column: span 5;
+      justify-content: space-between;
+    }
+
+    .tasks-card {
+      grid-column: span 7;
+    }
+
+    @media (max-width: 720px) {
+      .timer-card,
+      .tasks-card {
+        grid-column: span 12;
+      }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .timer-display-wrap {
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 48px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 100%;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      flex: 1;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-subtle);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .task-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .task-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .task-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .task-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .task-item:last-child {
+      border-bottom: 0;
+    }
+
+    .task-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .task-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-text.done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .link-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .link-btn:hover {
+      color: var(--text);
+    }
+
+    .link-btn.danger:hover {
+      color: var(--danger);
+    }
+
+    .card-footer,
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <p class="eyebrow">Cloud Project Sandbox</p>
+        <h1>專案測試網頁</h1>
+        <p class="subtitle">用來驗證雲端工作區檔案與網頁互動預覽的輕量測試頁面。</p>
+      </div>
+      <div id="live-clock" class="clock">--:--:--</div>
+    </header>
+
+    <main>
+      <section class="card timer-card" aria-labelledby="timer-heading">
+        <div>
+          <div class="card-header">
+            <h2 id="timer-heading">專注計時器</h2>
+            <span id="timer-status" class="meta">待命中</span>
+          </div>
+
+          <div class="modes" role="tablist" aria-label="計時模式" style="margin-top: 16px;">
+            <button id="mode-focus" type="button" class="mode-btn active" data-minutes="25">25 分鐘</button>
+            <button id="mode-short" type="button" class="mode-btn" data-minutes="5">5 分鐘</button>
+            <button id="mode-quick" type="button" class="mode-btn" data-minutes="1">1 分鐘</button>
+          </div>
+
+          <div class="timer-display-wrap">
+            <div id="timer-display" class="timer-display">25:00</div>
+            <div class="progress-track">
+              <div id="timer-progress" class="progress-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="timer-toggle-btn" type="button" class="btn btn-primary">開始計時</button>
+          <button id="timer-reset-btn" type="button" class="btn btn-secondary">重設</button>
+        </div>
+      </section>
+
+      <section class="card tasks-card" aria-labelledby="tasks-heading">
+        <div class="card-header">
+          <h2 id="tasks-heading">測試任務清單</h2>
+          <span id="task-counter" class="meta">0 / 0 已完成</span>
+        </div>
+
+        <form id="task-form" class="task-form">
+          <label for="task-input" class="sr-only">新增測試項目</label>
+          <input id="task-input" class="task-input" type="text" placeholder="輸入一項測試任務後按 Enter..." autocomplete="off" />
+          <button id="task-add-btn" type="submit" class="btn btn-primary" style="flex: 0 0 auto;">新增</button>
+        </form>
+
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+        <div class="card-footer">
+          <span>資料會自動保存在瀏覽器暫存中</span>
+          <button id="clear-completed-btn" type="button" class="link-btn">清除已完成</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>儲存庫檔案：<code>houct/antigravity-tutor/index.html</code></span>
+      <span id="interaction-count">互動次數：0</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const clockEl = document.getElementById('live-clock');
+      function updateClock() {
+        clockEl.textContent = new Date().toLocaleTimeString('zh-TW', { hour12: false });
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      let interactions = 0;
+      const interactionEl = document.getElementById('interaction-count');
+      function bump() {
+        interactions += 1;
+        interactionEl.textContent = `互動次數：${interactions}`;
+      }
+
+      const timerDisplay = document.getElementById('timer-display');
+      const timerProgress = document.getElementById('timer-progress');
+      const timerStatus = document.getElementById('timer-status');
+      const toggleBtn = document.getElementById('timer-toggle-btn');
+      const resetBtn = document.getElementById('timer-reset-btn');
+      const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
+
+      let totalSeconds = 25 * 60;
+      let remainingSeconds = totalSeconds;
+      let timerId = null;
+
+      function renderTimer() {
+        const m = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+        const s = String(remainingSeconds % 60).padStart(2, '0');
+        timerDisplay.textContent = `${m}:${s}`;
+        timerProgress.style.width = `${totalSeconds ? (remainingSeconds / totalSeconds) * 100 : 0}%`;
+      }
+
+      function stopTimer(status) {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        toggleBtn.textContent = '開始計時';
+        if (status) timerStatus.textContent = status;
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        bump();
+        if (timerId) {
+          stopTimer('已暫停');
+          return;
+        }
+        if (remainingSeconds <= 0) remainingSeconds = totalSeconds;
+        timerStatus.textContent = '進行中';
+        toggleBtn.textContent = '暫停';
+        timerId = setInterval(() => {
+          remainingSeconds -= 1;
+          renderTimer();
+          if (remainingSeconds <= 0) stopTimer('計時完成');
+        }, 1000);
+      });
+
+      resetBtn.addEventListener('click', () => {
+        bump();
+        stopTimer('待命中');
+        remainingSeconds = totalSeconds;
+        renderTimer();
+      });
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          bump();
+          stopTimer('待命中');
+          totalSeconds = Number(btn.dataset.minutes) * 60;
+          remainingSeconds = totalSeconds;
+          modeBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          renderTimer();
+        });
+      });
+
+      renderTimer();
+
+      const STORAGE_KEY = 'antigravity_workspace_test_tasks_v1';
+      const defaults = [
+        { id: 't1', text: '確認 GitHub 帳號授權正常', done: true },
+        { id: 't2', text: '測試互動計時器與按鈕狀態', done: false },
+        { id: 't3', text: '決定是否要將專案推上 GitHub 儲存庫', done: false }
+      ];
+
+      function loadTasks() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaults;
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : defaults;
+        } catch {
+          return defaults;
+        }
+      }
+
+      function saveTasks(items) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch {}
+      }
+
+      let tasks = loadTasks();
+      const form = document.getElementById('task-form');
+      const input = document.getElementById('task-input');
+      const list = document.getElementById('task-list');
+      const counter = document.getElementById('task-counter');
+      const clearBtn = document.getElementById('clear-completed-btn');
+
+      function renderTasks() {
+        list.innerHTML = '';
+        const doneCount = tasks.filter((t) => t.done).length;
+        counter.textContent = `${doneCount} / ${tasks.length} 已完成`;
+
+        if (tasks.length === 0) {
+          const li = document.createElement('li');
+          li.className = 'meta';
+          li.style.padding = '20px 0';
+          li.style.textAlign = 'center';
+          li.textContent = '目前沒有項目，從上方新增一筆測試任務吧。';
+          list.appendChild(li);
+          return;
+        }
+
+        tasks.forEach((task) => {
+          const li = document.createElement('li');
+          li.className = 'task-item';
+
+          const label = document.createElement('label');
+          label.className = 'task-label';
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = task.done;
+          checkbox.addEventListener('change', () => {
+            bump();
+            task.done = checkbox.checked;
+            saveTasks(tasks);
+            renderTasks();
+          });
+
+          const span = document.createElement('span');
+          span.textContent = task.text;
+          span.className = task.done ? 'task-text done' : 'task-text';
+
+          label.appendChild(checkbox);
+          label.appendChild(span);
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'link-btn danger';
+          del.textContent = '刪除';
+          del.addEventListener('click', () => {
+            bump();
+            tasks = tasks.filter((t) => t.id !== task.id);
+            saveTasks(tasks);
+            renderTasks();
+          });
+
+          li.appendChild(label);
+          li.appendChild(del);
+          list.appendChild(li);
+        });
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = input.value.trim();
+        if (!val) return;
+        bump();
+        tasks.unshift({ id: `t_${Date.now()}`, text: val, done: false });
+        input.value = '';
+        saveTasks(tasks);
+        renderTasks();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        bump();
+        tasks = tasks.filter((t) => !t.done);
+        saveTasks(tasks);
+        renderTasks();
+      });
+
+      renderTasks();
+    })();
+  </script>
+</body>
+</html>
