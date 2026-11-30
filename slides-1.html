@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 1 場網頁簡報｜認識代理 AI：以 Antigravity 為例</title>
+  <meta name="description" content="第 1 場全螢幕互動網頁簡報：支援鍵盤翻頁、總覽跳轉（O）、講師備忘錄（S）、全螢幕（F）與內建中場倒數計時器。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/slides.css" />
+</head>
+<body>
+  <div class="deck-app">
+    <!-- 頂部極細進度條 -->
+    <div class="deck-progress" aria-hidden="true">
+      <div class="deck-progress-fill" id="deck-progress-fill"></div>
+    </div>
+
+    <!-- 主舞台：16 頁精實第 1 場簡報 -->
+    <main class="deck-stage" id="deck-stage" aria-live="polite">
+      <!-- Slide 01: 封面 -->
+      <section class="slide slide--cover is-active" data-title="封面｜認識代理 AI：以 Antigravity 為例" data-notes="【開場 00:00-00:03】歡迎各位高中夥伴！今天這場研習完全不需要寫程式基礎。你可以順手點出一個亮點：大家眼前這份網頁簡報跟今天的線上講義，全部都是用 Antigravity 協作製作、並透過 GitHub Pages 上線的！">
+        <div>
+          <div class="slide-kicker">高中各領域教師實戰工作坊・第 1 場（共 3 場）</div>
+          <h1 class="slide-h1">認識代理 AI：<br />以 Antigravity 為例</h1>
+          <p class="slide-lead" style="color: rgba(247, 245, 240, 0.88);">
+            不用寫程式！從空白資料夾開始，打造專屬高中各領域的互動教學網頁，並親手發布上線讓全班手機掃碼使用。
+          </p>
+        </div>
+        <div class="cover-footer">
+          <span>主講講師：講師姓名（待填）</span>
+          <span>主辦單位：學校／研習單位（待填）</span>
+          <span>操作環境：Antigravity 桌面版</span>
+        </div>
+      </section>
+
+      <!-- Slide 02: 今日目標與三場地圖 -->
+      <section class="slide" data-title="三場學習地圖與今日目標" data-notes="【00:03-00:06】快速讓老師看見完整的三場藍圖，安心知道今天只要專注做好「第一件超有成就感的事」：做出自己學科的互動網頁並發成公開網址！第 2 場才會進到檔案整理與 Word/Excel/PPT，第 3 場則是 Google 試算表資料庫與 Skills。">
+        <div class="slide-kicker">Workshop Roadmap</div>
+        <h2 class="slide-h2">三部曲系列藍圖：今天我們走到哪裡？</h2>
+        <div class="slide-cols-3">
+          <div class="slide-card slide-card--accent">
+            <h3>第 1 場（今天！）</h3>
+            <p><strong>打造互動網頁 × 立即上線</strong></p>
+            <p>搞懂代理 AI、上手 Antigravity 桌面版、做出自己科目的互動網頁，並用指令推上 GitHub Pages 掃 QR Code！</p>
+          </div>
+          <div class="slide-card">
+            <h3>第 2 場（預告）</h3>
+            <p><strong>檔案大掃除 × Office 自動化</strong></p>
+            <p>自動整理雜亂資料夾，一鍵生出含活公式的 Excel、Word 學習單與 PPT 簡報，認識規劃模式。</p>
+          </div>
+          <div class="slide-card">
+            <h3>第 3 場（預告）</h3>
+            <p><strong>Google 試算表資料庫 × Skills</strong></p>
+            <p>讓互動網頁記住學生作答紀錄寫入試算表，並打造記住你教學風格的專屬 AI 技能包。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 03: 開場共鳴 -->
+      <section class="slide" data-title="暖場共鳴：老師用 AI 備課的三大斷層" data-notes="【00:06-00:10】舉手互動！問現場老師：「用過 ChatGPT 或 Gemini 備課的請舉手？」接著問：「曾經叫 AI 寫互動小遊戲或程式碼，結果不知道貼去哪裡、出錯不會修的請舉手？」通常全場都會會心一笑，這就是導入代理式 AI 最好的切入點。">
+        <div class="slide-kicker">Opening Check-in</div>
+        <h2 class="slide-h2">我們用過 ChatGPT 備課，但常卡在這三關⋯⋯</h2>
+        <ul class="slide-big-list">
+          <li>
+            <span class="slide-badge-num">1</span>
+            <div><strong>「只會給文字，複製貼上好累」</strong><br />給了一長串程式碼或教案點子，但不知道要貼到哪裡才能跑出畫面。</div>
+          </li>
+          <li>
+            <span class="slide-badge-num">2</span>
+            <div><strong>「畫面出錯，完全不知道怎麼修」</strong><br />按鈕沒反應、圖表變空白，非資訊科老師看著英文報錯只能放棄。</div>
+          </li>
+          <li>
+            <span class="slide-badge-num">3</span>
+            <div><strong>「檔案躺在自己電腦，全班用不到」</strong><br />好不容易做出互動網頁，卻不知道怎麼變成一個網址給全班手機開啟。</div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Slide 04: AI 世代跨越 -->
+      <section class="slide" data-title="世代跨越：搜尋 → 對話 → 代理 AI" data-notes="【00:10-00:14】用一個大家都懂的「煮飯比喻」帶過去：搜尋引擎＝自己上網翻食譜；對話式 AI＝熱心網友幫你客製化開一張食譜；代理式 AI＝直接進廚房幫你洗菜切菜開火、試味道太鹹自己加水，最後端上桌的助教！">
+        <div class="slide-kicker">From Chat to Action</div>
+        <h2 class="slide-h2">從「問答助手」到「把事做完的數位助教」</h2>
+        <div class="slide-cols-3">
+          <div class="slide-card">
+            <h3>1. 搜尋引擎時代</h3>
+            <p>給你十幾個網頁連結，老師自己點進去慢慢找資料、慢慢整理。</p>
+            <p style="color: var(--warm); font-weight: 700;">「幫你找食譜」</p>
+          </div>
+          <div class="slide-card">
+            <h3>2. 對話式 AI 時代</h3>
+            <p>直接寫出摘要、題目或程式碼文字，但動手建檔與執行仍要靠老師。</p>
+            <p style="color: var(--warm); font-weight: 700;">「幫你寫食譜」</p>
+          </div>
+          <div class="slide-card slide-card--accent">
+            <h3>3. 代理式 AI（Agentic AI）</h3>
+            <p>聽懂目標後，自己規劃、操作資料夾、執行工具、檢查修正並交付成品。</p>
+            <p style="color: var(--accent); font-weight: 700;">「幫你把菜煮好端上桌」</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 05: 核心對照表 -->
+      <section class="slide" data-title="核心對照：對話式 AI vs. 代理式 AI" data-notes="【00:14-00:18】快速點出四個差異，重點放在最後一行「老師的角色」：從搬運工升級成「教學總設計師＋把關者」，把精力留給教學專業！">
+        <div class="slide-kicker">Core Mental Model</div>
+        <h2 class="slide-h2">一張表看懂：對話式 AI vs. 代理式 AI</h2>
+        <table class="slide-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">比較面向</th>
+              <th style="width: 38%;">對話式 AI（ChatGPT 網頁版）</th>
+              <th style="width: 40%;">代理式 AI（Google Antigravity）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>互動方式</strong></td>
+              <td>一問一答，停留在聊天視窗裡</td>
+              <td>交付目標，分步驟自主執行並回報</td>
+            </tr>
+            <tr>
+              <td><strong>環境操作</strong></td>
+              <td>看不到、也改不到你電腦裡的資料夾</td>
+              <td>直接讀寫專案檔案、執行指令與 Git 推送</td>
+            </tr>
+            <tr>
+              <td><strong>除錯修正</strong></td>
+              <td>需老師手動複製報錯訊息再貼回去問</td>
+              <td>主動觀察錯誤、嘗試修正後再次驗證</td>
+            </tr>
+            <tr>
+              <td><strong>老師角色</strong></td>
+              <td>同時擔任發想者與剪貼執行者</td>
+              <td>專心擔任<strong>教學設計師與專業審核者</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Slide 06: 代理 AI 的大腦迴圈 -->
+      <section class="slide" data-title="代理式 AI 的大腦迴圈" data-notes="【00:18-00:21】讓老師看懂為什麼稍後看到 Antigravity 自己跑好幾個步驟時不用驚訝：它正在走『理解規劃 → 呼叫工具 → 觀察結果 → 修正迭代』這個閉環！">
+        <div class="slide-kicker">How Agentic AI Works</div>
+        <h2 class="slide-h2">代理式 AI 的四步工作迴圈</h2>
+        <p class="slide-lead">你只要說清楚「教學目標」，代理 AI 就會像有經驗的助教一樣不斷循環直到完成：</p>
+        <div class="loop-flow">
+          <div class="loop-step">
+            <div class="loop-step-tag">STEP 01</div>
+            <h3>思考規劃</h3>
+            <p>拆解老師的教學需求：需要什麼版面、互動邏輯與資料結構？</p>
+          </div>
+          <div class="loop-step">
+            <div class="loop-step-tag">STEP 02</div>
+            <h3>呼叫工具</h3>
+            <p>實際動手建立 <code>index.html</code>、撰寫程式碼或執行 Git 指令。</p>
+          </div>
+          <div class="loop-step">
+            <div class="loop-step-tag">STEP 03</div>
+            <h3>觀察結果</h3>
+            <p>檢查檔案有沒有語法錯誤、推送是否回報成功或需要設定。</p>
+          </div>
+          <div class="loop-step">
+            <div class="loop-step-tag">STEP 04</div>
+            <h3>修正迭代</h3>
+            <p>依據錯誤訊息或老師的新回饋，自動修改並再次交付新版本。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 07: 認識 Antigravity 桌面版三區 -->
+      <section class="slide" data-title="Antigravity 桌面版：今天只要記這三區" data-notes="【00:21-00:25】安撫第一次看到編輯器畫面的非資訊科老師：選單很多但今天通通不用管！只要認出左邊檔案區、右邊對話區，還有跳出來的同意按鈕。這頁講完後可以花 2～3 分鐘現場快速示範一次開資料夾與下指令的畫面。">
+        <div class="slide-kicker">Meet Antigravity Desktop</div>
+        <h2 class="slide-h2">打開 Antigravity 桌面版，今天只看這三個地方</h2>
+        <div class="slide-cols-3">
+          <div class="slide-card">
+            <h3>① 左側：檔案總管</h3>
+            <p>顯示你打開的專屬資料夾。等一下 AI 生出來的 <code>index.html</code> 就會直接出現在這裡。</p>
+          </div>
+          <div class="slide-card slide-card--accent">
+            <h3>② 右側：AI 任務對話區</h3>
+            <p>用繁體中文白話派任務的地方！貼上教學需求、要求改字體顏色、甚至叫它幫你推上 GitHub。</p>
+          </div>
+          <div class="slide-card slide-card--warm">
+            <h3>③ 彈出視窗：同意執行鈕</h3>
+            <p>當 AI 要改檔案或執行指令時，會舉手問你 <strong>Accept / Run</strong>。看一眼沒問題再按同意，安全又安心！</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 08: 環境就定位 -->
+      <section class="slide slide--section" data-title="動手時間：環境就定位（15 分鐘）" data-notes="【00:25-00:40】這 15 分鐘請「一步一停、舉手確認」！特別提醒桌面資料夾一定要用純英文命名（my-class-tool），避免後續路徑或網址編碼問題。全場都要看到 AI 回覆繁體中文打招呼再進入下一頁。">
+        <div class="slide-kicker">Hands-on Checkpoint 01・15 分鐘</div>
+        <h2 class="slide-h2">一起動手：讓 Antigravity 就定位！</h2>
+        <ul class="slide-big-list">
+          <li>
+            <span class="slide-badge-num">1</span>
+            <div>在電腦<strong>桌面</strong>新建一個空白資料夾，命名為 <code>my-class-tool</code>（純英文）</div>
+          </li>
+          <li>
+            <span class="slide-badge-num">2</span>
+            <div>打開 <strong>Antigravity 桌面版</strong>，確認已登入 Google 帳號</div>
+          </li>
+          <li>
+            <span class="slide-badge-num">3</span>
+            <div>點選上方 <code>File → Open Folder</code>，開啟剛建立的 <code>my-class-tool</code></div>
+          </li>
+          <li>
+            <span class="slide-badge-num">4</span>
+            <div>到線上講義複製<strong>「破冰測試指令」</strong>貼到右側對話框，確認 AI 回覆繁體中文！</div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Slide 09: 實作一開場與高成功率公式 -->
+      <section class="slide" data-title="實作一：高成功率互動網頁四要素" data-notes="【00:40-00:45】花 5 分鐘跟老師解密：為什麼自己亂打常常做出破圖或打不開的網頁？因為沒加這四個關鍵保護條件！這四點已經全部幫大家寫進線上講義的各科 Prompt 裡了。">
+        <div class="slide-kicker">Practice 01・Design Your Prompt</div>
+        <h2 class="slide-h2">別學寫程式語法，改學「高成功率四要素」</h2>
+        <div class="slide-cols-2">
+          <div class="slide-card slide-card--accent">
+            <h3>1. 指定單一檔案 <code>index.html</code></h3>
+            <p>要求純 HTML / CSS / JS，不要用複雜框架，雙擊就能跑、推上 GitHub Pages 零失誤。</p>
+          </div>
+          <div class="slide-card slide-card--accent">
+            <h3>2. 零外部圖片與音檔依賴</h3>
+            <p>圖表用原生 SVG / Canvas 畫、英文朗讀用瀏覽器內建 <code>Web Speech API</code>，絕不破圖。</p>
+          </div>
+          <div class="slide-card">
+            <h3>3. 要求內建完整高中題庫</h3>
+            <p>不要只給空殼！明確要求填入 5～8 筆真實高中程度語料、數據或選擇題解析。</p>
+          </div>
+          <div class="slide-card">
+            <h3>4. 教室投影＋手機雙友善</h3>
+            <p>固定要求「繁體中文、大字高對比、支援手機觸控」，做完直接就能進班用。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 10: 高中六大領域實作選單 -->
+      <section class="slide" data-title="實作一：高中六大領域 Prompt 選單" data-notes="【00:45-01:05】請老師打開課程網站的「第 1 場講義 → 單元三」，點選自己所屬或最感興趣的科目標籤，按「一鍵複製指令」貼進 Antigravity！講師此時可以走下台巡堂，幫大家看生成的進度，並提醒生成完畢去桌面雙擊 index.html 打開玩玩看！">
+        <div class="slide-kicker">Hands-on Practice 01・20 分鐘生成與開箱</div>
+        <h2 class="slide-h2">打開第 1 場講義，挑一科做出你的第一個網頁！</h2>
+        <div class="subject-grid-6">
+          <div class="subject-mini-card">
+            <strong>國文科</strong>
+            <span>《赤壁賦》字詞透視卡＋白話切換＋素養測驗</span>
+          </div>
+          <div class="subject-mini-card">
+            <strong>英文科</strong>
+            <span>學測主題 3D 發音單字翻卡＋短文克漏字批改</span>
+          </div>
+          <div class="subject-mini-card">
+            <strong>數學科</strong>
+            <span>三角函數滑桿即時繪圖＋目標曲線重合挑戰</span>
+          </div>
+          <div class="subject-mini-card">
+            <strong>物理科</strong>
+            <span>斜拋運動多星球實驗室＋雙軌跡角度對照</span>
+          </div>
+          <div class="subject-mini-card">
+            <strong>生物科</strong>
+            <span>孟德爾單／雙性狀遺傳棋盤格＋大數抽樣模擬</span>
+          </div>
+          <div class="subject-mini-card">
+            <strong>地理科</strong>
+            <span>全球氣候溫雨圖 SVG 探索＋盲測判讀挑戰</span>
+          </div>
+        </div>
+        <p style="margin-top: 18px; font-size: 16.5px; color: var(--warm); font-weight: 600;">
+          → 生成完畢後，請回到桌面資料夾<strong>雙擊 <code>index.html</code></strong>，在瀏覽器親眼體驗你的第一個作品！
+        </p>
+      </section>
+
+      <!-- Slide 11: 迭代修改與除錯心法 -->
+      <section class="slide" data-title="迭代修改的藝術：像改考卷一樣給回饋" data-notes="【01:05-01:20】這 15 分鐘非常重要！很多老師以為 AI 一次沒做好就失敗了，要帶他們體驗「第二輪修改」的威力：字體放大、加全螢幕鈕、換課文題目。如果有人遇到畫面出錯，趁機當場示範把問題用白話告訴 AI 讓它自己修好！">
+        <div class="slide-kicker">Iterative Refinement・15 分鐘</div>
+        <h2 class="slide-h2">第一版只是草稿！練習「像改作業一樣」指導 AI</h2>
+        <div class="slide-cols-2">
+          <div class="slide-card slide-card--accent">
+            <h3>立刻試試這三種加分修改</h3>
+            <ul>
+              <li><strong>投影更好看</strong>：「字體再放大一級，右上角加一個全螢幕按鈕。」</li>
+              <li><strong>貼近自己進度</strong>：「保留同樣介面，把題目換成我下週要教的［某單元］。」</li>
+              <li><strong>加一點互動感</strong>：「答對時加個柔和提示音效，並新增『顯示教師解析』開關。」</li>
+            </ul>
+          </div>
+          <div class="slide-card slide-card--warm">
+            <h3>按鈕沒反應、畫面歪掉怎麼辦？</h3>
+            <p><strong>千萬別自己去改程式碼！</strong></p>
+            <p>直接用白話回報給 Antigravity：</p>
+            <p style="font-weight: 600; color: var(--text-primary);">「我剛剛在瀏覽器點了［某某按鈕］沒反應，請幫我檢查 JavaScript 錯誤並修正！」</p>
+            <p>改完後回瀏覽器按 <code>F5</code> 重新整理即可！</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 12: 中場休息（含互動倒數計時器） -->
+      <section class="slide slide--section" data-title="中場休息與 GitHub 帳號確認" data-notes="【01:20-01:30】點擊下方的「開始倒數」按鈕就可以投影當作休息計時器！這 10 分鐘請提醒還沒登入 GitHub 網頁的老師先登入好，下半場一進來就能無縫推送上線！">
+        <div class="slide-kicker">Intermission・10 分鐘休息</div>
+        <h2 class="slide-h2">中場休息一下！回來我們把作品送上雲端</h2>
+        <p class="slide-lead" style="margin-bottom: 12px;">
+          休息回來前，請順手在瀏覽器登入 <a href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com</a>，確認帳號與密碼都沒問題！
+        </p>
+        <div class="break-timer-box">
+          <div class="break-timer-display" id="break-timer-display">10:00</div>
+          <div class="break-timer-controls">
+            <button type="button" class="btn btn-primary btn-sm" id="timer-start">開始倒數</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="timer-reset">重設</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="timer-preset-5">5 分鐘</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="timer-preset-10">10 分鐘</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 13: 實作二開場（GitHub 與 GitHub Pages） -->
+      <section class="slide" data-title="實作二：白話秒懂 GitHub 與 GitHub Pages" data-notes="【01:30-01:38】不要講複雜的分支或版本控制術語！用「雲端作品櫃」與「公開展示窗」兩個比喻，老師 3 分鐘就會聽懂為什麼需要這兩步。強調：完全免費、沒有廣告、而且以後修改再推一次，網址跟 QR Code 完全不用換！">
+        <div class="slide-kicker">Practice 02・Go Live on the Web</div>
+        <h2 class="slide-h2">打破最後一哩路：讓全班手機一掃就能打開！</h2>
+        <div class="slide-cols-2">
+          <div class="slide-card">
+            <h3>GitHub 是什麼？</h3>
+            <p><strong>免費的雲端作品櫃（Repository）</strong></p>
+            <p>把你電腦裡的 <code>index.html</code> 存進雲端，還會幫你記住每一次修改的歷史紀錄。</p>
+          </div>
+          <div class="slide-card slide-card--accent">
+            <h3>GitHub Pages 是什麼？</h3>
+            <p><strong>幫作品櫃打開「公開展示窗」</strong></p>
+            <p>按一下開關，GitHub 就免費發給你一串專屬網址：<code>https://帳號.github.io/專案名/</code>，永久有效、更新免換 QR Code！</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 14: Antigravity 指令推送四步驟 -->
+      <section class="slide" data-title="Antigravity 指令推送 GitHub Pages 四步驟" data-notes="【01:38-02:02】帶領全場一步步執行！強烈推薦請老師用第 1 場講義裡的「Repo 網址即時組裝器」，把自己的 .git 網址貼進去，直接一鍵複製指令貼給 Antigravity。特別提醒 Step 3：看到彈出 GitHub 瀏覽器授權視窗時要勇敢點綠色的 Authorize！萬一有 1～2 台筆電被校方鎖權限沒裝 Git，講師去旁邊用 30 秒網頁拖拉上傳救場即可。">
+        <div class="slide-kicker">Hands-on Practice 02・Antigravity Git Push</div>
+        <h2 class="slide-h2">跟著做四步驟：讓 Antigravity 幫你推上線！</h2>
+        <ul class="slide-big-list">
+          <li>
+            <span class="slide-badge-num">1</span>
+            <div><strong>GitHub 建空倉庫</strong>：按 <code>+ → New repository</code>，取名 <code>my-lesson</code>、設 <strong>Public</strong>（不勾 README），複製 <code>.git</code> 網址。</div>
+          </li>
+          <li>
+            <span class="slide-badge-num">2</span>
+            <div><strong>講義組裝指令</strong>：把網址貼進「第 1 場講義 → 單元四」輸入框，一鍵複製指令貼給 Antigravity！</div>
+          </li>
+          <li>
+            <span class="slide-badge-num">3</span>
+            <div><strong>點擊同意與授權</strong>：核准 Antigravity 執行 Git 指令；彈出 GitHub 瀏覽器視窗時點綠色 <code>Authorize</code>。</div>
+          </li>
+          <li>
+            <span class="slide-badge-num">4</span>
+            <div><strong>開啟 Pages 開關</strong>：到 GitHub 專案 <code>Settings → Pages</code> → Branch 選 <code>main</code> → <code>Save</code>，等 1 分鐘領取網址！</div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Slide 15: 手機掃碼與雙人互玩 -->
+      <section class="slide slide--section" data-title="手機掃碼驗收 × 鄰居跨科互玩時間" data-notes="【02:02-02:18】全場最嗨的時刻！教大家點 Chrome 網址列右側的「分享 → 建立 QR Code」（或右鍵網頁空白處選「建立這個頁面的 QR 圖碼」），讓大家先用自己手機掃，再跟左右不同科的老師互掃玩彼此的互動教材！">
+        <div class="slide-kicker">Showcase・手機實測與交流</div>
+        <h2 class="slide-h2">拿出手機掃 QR Code，跟鄰座交換玩作品！</h2>
+        <div class="slide-cols-2">
+          <div class="slide-card">
+            <h3>3 秒產生 QR Code</h3>
+            <p>打開剛拿到的 <code>github.io</code> 公開網址 → 在網頁空白處按<strong>右鍵</strong> → 選<strong>「建立這個頁面的 QR 圖碼」</strong>，放大給旁邊老師掃描！</p>
+          </div>
+          <div class="slide-card slide-card--warm">
+            <h3>雙人互玩小任務（10 分鐘）</h3>
+            <ul>
+              <li>實際在手機上操作對方的學科互動網頁</li>
+              <li>給對方一個「最驚豔的地方」回饋</li>
+              <li>聊聊：明天上課如果想用，還會想加什麼小功能？</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 16: 安全守則與第 2 場預告 -->
+      <section class="slide" data-title="今日重點、AI 安全三守則與第 2 場預告" data-notes="【02:18-02:30】溫馨收尾！重申老師的三條安全底線，肯定大家短短兩個多小時就從零做出並發布了第一個高中互動網頁！最後預告第 2 場更震撼的「本機檔案整理＋Word/Excel/PPT 自動產出」，提醒回家先看行前頁順手裝好 Python 3。">
+        <div class="slide-kicker">Wrap-up &amp; Next Session</div>
+        <h2 class="slide-h2">把這三條守則帶回學校，我們第 2 場見！</h2>
+        <div class="slide-cols-2">
+          <div class="slide-card">
+            <h3>教師必守三條 AI 安全底線</h3>
+            <ul>
+              <li><strong>學生個資不上雲</strong>：真實姓名、學號、聯絡資料先去識別化。</li>
+              <li><strong>按同意前看一眼</strong>：留意檔案刪除與執行路徑，主導權在老師。</li>
+              <li><strong>學科專業老師把關</strong>：進班前務必親自審核 AI 產出的考題與解析。</li>
+            </ul>
+          </div>
+          <div class="slide-card slide-card--accent">
+            <h3>第 2 場精彩預告</h3>
+            <p><strong>AI 備課大管家：檔案整理 × Office 自動產出</strong></p>
+            <p>帶你把雜亂資料夾一鍵分類歸檔，直接產出含活公式的 <strong>Excel 成績表</strong>、可列印 <strong>Word 學習單</strong>與 <strong>PowerPoint 簡報</strong>！</p>
+            <p style="font-size: 14.5px; color: var(--warm); font-weight: 700;">※ 課前小準備：可先依本網站「行前準備」預裝 Python 3</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 講師備忘錄抽屜（按 S 鍵切換） -->
+    <aside class="notes-drawer" id="notes-drawer" aria-label="講師備忘錄">
+      <div class="notes-drawer-head">
+        <span>SPEAKER NOTES｜講師備忘錄（按 S 鍵開關）</span>
+        <button type="button" class="ctrl-btn" id="notes-close" style="padding: 2px 8px; font-size: 12px;">關閉</button>
+      </div>
+      <div class="notes-drawer-body" id="notes-drawer-body"></div>
+    </aside>
+
+    <!-- 底部控制列 -->
+    <footer class="deck-controls">
+      <div class="deck-controls-left">
+        <a class="ctrl-btn" href="session1.html">← 回第 1 場講義</a>
+        <a class="ctrl-btn hide-mobile" href="index.html">課程首頁</a>
+      </div>
+
+      <div class="deck-controls-center">
+        <button type="button" class="ctrl-btn" id="btn-prev" aria-label="上一頁">← 上一頁</button>
+        <span class="slide-counter" id="slide-counter">01 / 16</span>
+        <button type="button" class="ctrl-btn" id="btn-next" aria-label="下一頁">下一頁 →</button>
+      </div>
+
+      <div class="deck-controls-right">
+        <button type="button" class="ctrl-btn" id="btn-overview" title="快捷鍵 O">總覽 (O)</button>
+        <button type="button" class="ctrl-btn" id="btn-notes" title="快捷鍵 S">講師備忘 (S)</button>
+        <button type="button" class="ctrl-btn hide-mobile" id="btn-fullscreen" title="快捷鍵 F">全螢幕 (F)</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 總覽模式 Modal（按 O 鍵開啟） -->
+  <div class="overview-modal" id="overview-modal" role="dialog" aria-modal="true" aria-label="簡報總覽跳轉">
+    <div class="overview-inner">
+      <div class="overview-header">
+        <h2 style="color: #f7f5f0; font-size: 22px;">第 1 場簡報總覽（點擊任意頁快速跳轉）</h2>
+        <button type="button" class="ctrl-btn" id="overview-close">關閉 (ESC)</button>
+      </div>
+      <div class="overview-grid" id="overview-grid"></div>
+    </div>
+  </div>
+
+  <script src="js/slides.js"></script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>行前環境準備與下載中心｜認識代理 AI 教師研習</title>
+  <meta name="description" content="Antigravity 桌面版、Git、GitHub 帳號與 Python 3 行前安裝檢核清單、練習素材下載區、白話名詞字典與第 1 場現場排解急救箱。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">代</span>
+        <span class="brand-text">
+          <span class="brand-title">認識代理 AI 教師研習</span>
+          <span class="brand-sub">Antigravity 高中各領域實戰系列</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">選單</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="主導覽列">
+        <a class="nav-link" href="index.html">課程總覽</a>
+        <a class="nav-link" href="session1.html">第 1 場講義</a>
+        <a class="nav-link active" href="resources.html">行前準備與下載</a>
+        <a class="nav-link nav-link--slide" href="slides-1.html">開啟第 1 場簡報</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container banner-row">
+      <div>
+        <span class="eyebrow">Pre-Workshop Setup &amp; Resource Hub</span>
+        <h1 class="banner-title">行前環境準備與下載中心</h1>
+        <p class="section-lead" style="margin-bottom: 0;">
+          集中放置本系列研習所有軟體安裝連結、練習素材下載包、白話名詞字典與現場疑難排解急救箱。
+        </p>
+      </div>
+      <div class="banner-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-print-page>列印／另存 PDF</button>
+        <a class="btn btn-primary btn-sm" href="session1.html">前往第 1 場講義</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container doc-layout">
+    <!-- 左側固定目錄 -->
+    <aside class="toc-sidebar" aria-label="本頁目錄">
+      <div class="toc-heading">本頁快速導覽</div>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#setup-checklist">1. 行前環境檢核表</a></li>
+        <li><a class="toc-link" href="#downloads">2. 課堂檔案下載專區</a></li>
+        <li><a class="toc-link" href="#glossary">3. 高中教師白話名詞表</a></li>
+        <li><a class="toc-link" href="#faq">4. 第 1 場疑難排解急救箱</a></li>
+      </ul>
+      <div class="toc-progress">
+        <div id="checklist-progress-text">實作進度：0 / 5 項（0%）</div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="checklist-progress-fill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右側主要內容 -->
+    <div class="doc-content">
+      <!-- 1. 行前環境檢核表 -->
+      <section class="doc-block" id="setup-checklist">
+        <div class="doc-block-header">
+          <h2 class="doc-block-title">一、行前環境安裝檢核表</h2>
+          <span class="time-badge">預計花費 10～15 分鐘</span>
+        </div>
+
+        <p>
+          為了讓第 1 場研習能順暢完成「用 Antigravity 桌面版製作分科互動網頁並直接指令推送上線」，建議於開課前完成以下準備（勾選後系統會自動幫您記住進度）：
+        </p>
+
+        <ul class="checklist">
+          <li class="checklist-item">
+            <input type="checkbox" id="chk-prep-1" data-check-id="prep-1" />
+            <label class="checklist-body" for="chk-prep-1">
+              <span class="checklist-title">【第 1 場必備】安裝 Google Antigravity 桌面版並完成登入</span>
+              <span class="checklist-note">
+                請前往 <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">antigravity.google</a> 下載對應作業系統（Windows 或 macOS）的安裝檔，開啟後以個人 Google 帳號登入。
+              </span>
+            </label>
+          </li>
+
+          <li class="checklist-item">
+            <input type="checkbox" id="chk-prep-2" data-check-id="prep-2" />
+            <label class="checklist-body" for="chk-prep-2">
+              <span class="checklist-title">【第 1 場必備】註冊免費 GitHub 帳號（請務必記住帳密）</span>
+              <span class="checklist-note">
+                前往 <a href="https://github.com/signup" target="_blank" rel="noopener noreferrer">github.com/signup</a> 註冊免費帳號，完成信箱驗證。帳號名稱建議使用簡潔英文（這將會成為您日後教學網站的網址前綴 <code>https://帳號.github.io/</code>）。
+              </span>
+            </label>
+          </li>
+
+          <li class="checklist-item">
+            <input type="checkbox" id="chk-prep-3" data-check-id="prep-3" />
+            <label class="checklist-body" for="chk-prep-3">
+              <span class="checklist-title">【第 1 場必備】安裝 Git（讓 Antigravity 能直接推送到 GitHub）</span>
+              <span class="checklist-note">
+                Windows 請至 <a href="https://git-scm.com/download/win" target="_blank" rel="noopener noreferrer">git-scm.com</a> 下載安裝，過程中一路按「Next」保留預設值即可（預設包含 GitHub 瀏覽器登入視窗）。macOS 可在終端機輸入 <code>git --version</code> 依提示安裝。
+              </span>
+            </label>
+          </li>
+
+          <li class="checklist-item">
+            <input type="checkbox" id="chk-prep-4" data-check-id="prep-4" />
+            <label class="checklist-body" for="chk-prep-4">
+              <span class="checklist-title">【第 1 場建議】使用新版 Chrome 或 Edge 瀏覽器</span>
+              <span class="checklist-note">
+                方便現場一鍵點擊網址列「建立 QR Code」功能，讓鄰座老師與手機立即掃描體驗作品。
+              </span>
+            </label>
+          </li>
+
+          <li class="checklist-item">
+            <input type="checkbox" id="chk-prep-5" data-check-id="prep-5" />
+            <label class="checklist-body" for="chk-prep-5">
+              <span class="checklist-title">【第 2 場預備】預先安裝 Python 3（產出 Word / Excel / PPT 用）</span>
+              <span class="checklist-note">
+                第 1 場不會用到，可先從 <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">python.org</a> 下載預裝（Windows 安裝畫面務必勾選底部 <code>Add python.exe to PATH</code>）。
+              </span>
+            </label>
+          </li>
+        </ul>
+
+        <div class="callout">
+          <div class="callout-title">學校公用電腦或受限筆電提醒</div>
+          <p>
+            若研習當天使用電腦教室或受校方權限管制的筆電，請先確認是否能安裝 Antigravity 桌面版與 Git；若無法安裝 Git，第 1 場講義亦附有「30 秒 GitHub 網頁上傳」急救備案，保證不影響學習成果。
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. 課堂檔案下載專區 -->
+      <section class="doc-block" id="downloads">
+        <div class="doc-block-header">
+          <h2 class="doc-block-title">二、課堂練習檔與範本下載專區</h2>
+          <span class="time-badge">隨課程推進陸續上架</span>
+        </div>
+
+        <p>所有研習所需的參考檔案、練習包與範本都會集中放在這裡，老師上課直接點擊下載即可：</p>
+
+        <div class="grid-2" style="margin-top: 18px;">
+          <article class="card">
+            <div class="card-top">
+              <span class="session-num">SESSION 01</span>
+              <span class="status-tag status-tag--open">已開放</span>
+            </div>
+            <h3 class="card-title" style="font-size: 18px;">第 1 場操作講義與六科 Prompt</h3>
+            <p class="card-desc">第 1 場不需額外下載練習檔，請直接前往講義頁點選一鍵複製，或點右上角另存成 A4 PDF 講義。</p>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="session1.html#prompts">開啟六科 Prompt 庫</a>
+            </div>
+          </article>
+
+          <article class="card card--muted">
+            <div class="card-top">
+              <span class="session-num">SESSION 02</span>
+              <span class="status-tag status-tag--soon">即將開放</span>
+            </div>
+            <h3 class="card-title" style="font-size: 18px;">模擬雜亂備課資料夾（練習包 .zip）</h3>
+            <p class="card-desc">內含零散備課筆記、兩班模擬小考 CSV 成績與行政通知草稿，專供第 2 場「檔案整理＋Word／Excel／PPT 自動產出」使用。</p>
+            <div class="card-actions">
+              <span class="btn btn-secondary btn-sm is-disabled">第 2 場開放下載</span>
+            </div>
+          </article>
+
+          <article class="card card--muted">
+            <div class="card-top">
+              <span class="session-num">SESSION 03</span>
+              <span class="status-tag status-tag--soon">即將開放</span>
+            </div>
+            <h3 class="card-title" style="font-size: 18px;">Google Apps Script 資料庫範本</h3>
+            <p class="card-desc">搭配 Google 試算表接收學生測驗分數與課堂留言的標準 <code>Code.gs</code> 範例與設定步驟。</p>
+            <div class="card-actions">
+              <span class="btn btn-secondary btn-sm is-disabled">第 3 場開放下載</span>
+            </div>
+          </article>
+
+          <article class="card card--muted">
+            <div class="card-top">
+              <span class="session-num">SESSION 03</span>
+              <span class="status-tag status-tag--soon">即將開放</span>
+            </div>
+            <h3 class="card-title" style="font-size: 18px;">教師專屬備課技能包（SKILL.md）</h3>
+            <p class="card-desc">將「繁體中文、教室大字體、高中素養題風格」固化成個人化 Skill 的可修改範本檔。</p>
+            <div class="card-actions">
+              <span class="btn btn-secondary btn-sm is-disabled">第 3 場開放下載</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. 白話名詞小字典 -->
+      <section class="doc-block" id="glossary">
+        <div class="doc-block-header">
+          <h2 class="doc-block-title">三、高中教師白話名詞小字典</h2>
+          <span class="time-badge">不用背英文，看懂比喻就會用</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 24%;">常見名詞</th>
+                <th style="width: 30%;">教育現場白話比喻</th>
+                <th>在研習中的實際角色</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Agent（代理 AI）</strong></td>
+                <td>會自己動手把事做完的數位助教</td>
+                <td>不只回答問題，還能幫你開檔、寫程式、執行指令並檢查錯誤。</td>
+              </tr>
+              <tr>
+                <td><strong>Workspace（工作區）</strong></td>
+                <td>擺在書桌上的專屬作業資料夾</td>
+                <td>在 Antigravity 用 <code>Open Folder</code> 開啟的資料夾，AI 專注在此範圍內工作。</td>
+              </tr>
+              <tr>
+                <td><strong>Prompt（提示詞）</strong></td>
+                <td>給助教的工作交代單</td>
+                <td>講清楚科目、教學情境、互動方式與版面要求，成品成功率就高。</td>
+              </tr>
+              <tr>
+                <td><strong><code>index.html</code></strong></td>
+                <td>網站的「大門首頁」檔案</td>
+                <td>固定取這個檔名，推上 GitHub Pages 後打開網址就會自動顯示它。</td>
+              </tr>
+              <tr>
+                <td><strong>Repository（專案庫）</strong></td>
+                <td>GitHub 上的一個免費雲端資料夾</td>
+                <td>用來存放你的教學網頁檔案，並保留每次改版的歷史紀錄。</td>
+              </tr>
+              <tr>
+                <td><strong>Commit / Push</strong></td>
+                <td>「打包存檔」與「寄上雲端」</td>
+                <td>Commit 是在本機留一個修改紀錄；Push 是把檔案正式傳上 GitHub。</td>
+              </tr>
+              <tr>
+                <td><strong>GitHub Pages</strong></td>
+                <td>免費的「公開展示櫥窗」開關</td>
+                <td>在 Repository 設定裡打開後，GitHub 就會發一串公開網址讓全班掃碼開啟。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. 第 1 場疑難排解急救箱 -->
+      <section class="doc-block" id="faq">
+        <div class="doc-block-header">
+          <h2 class="doc-block-title">四、第 1 場現場疑難排解急救箱（FAQ）</h2>
+          <span class="time-badge">卡關先看這裡</span>
+        </div>
+
+        <details class="accordion">
+          <summary>狀況 1：我雙擊打開 index.html，但按鈕按了沒反應或圖表沒畫出來？</summary>
+          <div class="accordion-body">
+            完全不需要自己看程式碼！回到 Antigravity 對話框，直接告訴它：<br />
+            <code>「我打開 index.html 測試時，點了［某某按鈕］沒有反應（或圖表是空白的），請幫我檢查 JavaScript 錯誤並修正，確認單檔可直接用瀏覽器開啟。」</code><br />
+            等 AI 修改完畢，回瀏覽器按 <strong>F5 重新整理</strong> 即可驗證。
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>狀況 2：請 Antigravity 推送到 GitHub 時，出現紅字說「Please tell me who you are」？</summary>
+          <div class="accordion-body">
+            這是第一次使用 Git 的正常現象，代表電腦還不知道你的署名。只要直接回覆 Antigravity：<br />
+            <code>「請幫我設定本機 Git 的 user.name 為我的英文名，user.email 為我的 GitHub 信箱，設定好之後再重新 commit 並 push。」</code>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>狀況 3：執行 git push 時，沒有跳出 GitHub 瀏覽器授權視窗，或一直顯示權限失敗？</summary>
+          <div class="accordion-body">
+            先檢查工作列後方是不是有被蓋住的「GitHub 登入確認」小視窗。若真的沒彈出（或學校網路擋掉憑證視窗），可立刻啟用講義裡的 <strong>30 秒網頁上傳備案</strong>：回到 GitHub 專案網頁 → 點 <code>uploading an existing file</code> → 把 <code>index.html</code> 拖進去按 Commit，一樣能馬上開啟 GitHub Pages！
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>狀況 4：GitHub Pages 打開後顯示「404 File not found」？</summary>
+          <div class="accordion-body">
+            請確認以下三件事：<br />
+            1. 剛按完 Save 通常需要等待 <strong>1～2 分鐘</strong> 讓 GitHub 建置完成，請稍候重新整理。<br />
+            2. 檢查檔名是否精確叫做小寫 <code>index.html</code>（注意大小寫與不能有空白，且要放在資料夾最外層）。<br />
+            3. 確認該 Repository 的權限為 <strong>Public（公開）</strong>（免費帳號僅公開倉庫可使用 GitHub Pages）。
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>狀況 5：上線後想修改網頁內容，網址跟 QR Code 會變嗎？</summary>
+          <div class="accordion-body">
+            <strong>不會變！</strong> 只要用 Antigravity 修改完 <code>index.html</code>，再請它說一句「請幫我把剛才的修改 commit 並 push 到 GitHub」，等待約 1 分鐘後，學生掃同一個 QR Code 就會自動看到最新版本。
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>認識代理 AI：以 Antigravity 為例</strong>｜行前準備與下載中心
+      </div>
+      <div>
+        <a href="index.html">回課程總覽</a> ・
+        <a href="session1.html">第 1 場講義</a> ・
+        <a href="slides-1.html">第 1 場簡報</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+</body>
+</html>
